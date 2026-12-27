@@ -4,7 +4,7 @@ A little cat that lives on your Windows desktop. It chases your cursor, types al
 
 ![Oren the cat covering the screen at break time](docs/istirahat.webp)
 
-**[Download for Windows](https://www.kucinglucu.net/aplikasi)** (Windows 10 and 11, free, no account)
+**[Download for Windows](https://www.kucinglucu.net/catcursor)** (Windows 10 and 11, free, no account)
 
 The app is called **Kucing Lucu**, Indonesian for "cute cat". It is made for Indonesian users and its interface is only in Indonesian. Baca dalam [Bahasa Indonesia](README.md).
 

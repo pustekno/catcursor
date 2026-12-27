@@ -4,7 +4,7 @@ Kucing kecil yang tinggal di laptop Windows. Dia mengejar kursor, ikut mengetik,
 
 ![Oren menutup layar saat waktunya istirahat](docs/istirahat.webp)
 
-**[Unduh gratis untuk Windows](https://www.kucinglucu.net/aplikasi)** (Windows 10 dan 11, tanpa daftar akun)
+**[Unduh gratis untuk Windows](https://www.kucinglucu.net/catcursor)** (Windows 10 dan 11, tanpa daftar akun)
 
 Nama aplikasinya **Kucing Lucu**, dari [KucingLucu.net](https://www.kucinglucu.net). Aplikasi ini dibuat untuk pengguna Indonesia dan hanya berbahasa Indonesia. Read this in [English](README.en.md).
 
