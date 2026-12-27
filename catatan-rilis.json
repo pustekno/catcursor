@@ -1,0 +1,31 @@
+[
+  {
+    "versi": "0.4.0",
+    "tanggal": "2026-12-27",
+    "isi": [
+      "Kucing hitam baru.",
+      "Gerakannya lebih hidup: berjalan, berlari, menerkam, mengetik, menguap, lalu tidur.",
+      "Sudah memasang sebelumnya? Pilih warna Hitam di tab Kucing.",
+      "Kucing hitam belum bisa memakai topi. Kucing dan hewan lain menyusul."
+    ]
+  },
+  {
+    "versi": "0.3.1",
+    "tanggal": "2026-12-27",
+    "isi": [
+      "Perbaikan tampilan.",
+      "Pemberitahuan versi baru tidak lagi menutupi menu saat catatannya panjang."
+    ]
+  },
+  {
+    "versi": "0.3.0",
+    "tanggal": "2026-12-27",
+    "isi": [
+      "Rilis pertama untuk umum.",
+      "Kucing yang mengejar kursor dan ikut mengetik, dengan empat warna dan lima topi.",
+      "Oren menutup layar saat waktunya istirahat, ditemani Dracing dan artikel dari KucingLucu.net.",
+      "Versi berikutnya bisa dipasang langsung dari dalam aplikasi.",
+      "Gambar kucingnya masih sementara. Gambar yang baru menyusul lewat update."
+    ]
+  }
+]

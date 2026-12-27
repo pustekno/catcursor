@@ -1,0 +1,55 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+[hidden] { display: none !important; }
+#render { position: absolute; left: 50%; bottom: 0; background-repeat: no-repeat; transform: translateX(-50%); } #render.kiri { transform: translateX(-50%) scaleX(-1); }
+svg { width: 100%; height: 100%; display: block; --bulu: #fb8f2a; --tepi: #7b3f14; --belang: #d96a10; --perut: #fff6ea; --mata: #2b1a0e; }
+.hitam { --bulu: #3a3a42; --tepi: #17171b; --belang: #2a2a31; --perut: #5a5a65; --mata: #f5d547; }
+.putih { --bulu: #fffaf2; --tepi: #7a6a5a; --belang: #eadfce; --perut: #fff; }
+.abu { --bulu: #9aa3ad; --tepi: #454d57; --belang: #757f8a; --perut: #f1f3f5; }
+.bulu, .perut, .kaki path { stroke: var(--tepi); stroke-width: 3.5; stroke-linejoin: round; }
+.bulu, .kaki path { fill: var(--bulu); }
+.perut { fill: var(--perut); stroke: none; }
+.kaki.jauh path { fill: var(--belang); }
+.belang, .ekor, .ujung, .mulut, .merem { fill: none; stroke-linecap: round; }
+.belang { stroke: var(--belang); stroke-width: 5; }
+.ekor { stroke: var(--tepi); stroke-width: 15; } .isi-ekor { fill: none; stroke-linecap: round; stroke: var(--bulu); stroke-width: 8.5; } .ujung { stroke: var(--perut); stroke-width: 8; }
+.telinga { fill: #ef7f92; } .mata { fill: var(--mata); } .kilau { fill: #fff; } .hidung { fill: #ef7f92; }
+.mulut, .merem { stroke: var(--tepi); stroke-width: 2.5; }
+.syal { fill: #0f8f95; stroke: #0a5f63; stroke-width: 2.5; stroke-linejoin: round; }
+.bayang { fill: rgb(0 0 0 / .16); }
+.arah, .badan-semua, .kepala, .kaki, .ekor, .isi-ekor, .ujung { transform-box: view-box; }
+.arah { transform-origin: 80px 80px; } .kiri .arah { transform: scaleX(-1); }
+.merem, .zzz, .meja, .topi { display: none; }
+.kepala { transform-origin: 108px 84px; } .ekor, .isi-ekor, .ujung { transform-origin: 38px 98px; animation: ekor 1.8s ease-in-out infinite; }
+.kaki:nth-of-type(1) { transform-origin: 51px 106px; } .kaki:nth-of-type(2) { transform-origin: 63px 106px; } .kaki:nth-of-type(3) { transform-origin: 93px 106px; } .kaki:nth-of-type(4) { transform-origin: 105px 106px; }
+@keyframes ekor { 50% { transform: rotate(14deg); } }
+@keyframes langkah { from { transform: rotate(-26deg); } to { transform: rotate(26deg); } }
+@keyframes pantul { 50% { transform: translateY(-5px) rotate(-2deg); } }
+@keyframes terkam { 40% { transform: translateY(-20px) rotate(-12deg); } 75% { transform: translateY(3px) rotate(6deg); } }
+@keyframes napas { 50% { transform: scale(1.02, .97); } }
+@keyframes kedip { 0%, 95%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+.mata { transform-box: fill-box; transform-origin: center; animation: kedip 4.2s infinite; }
+.badan-semua { transform-origin: 80px 134px; }
+.jalan .kaki { animation: langkah .28s ease-in-out infinite alternate; } .jalan .kaki.b { animation-direction: alternate-reverse; }
+.jalan .badan-semua { animation: pantul .28s ease-in-out infinite; }
+.lari .kaki { animation: langkah .13s ease-in-out infinite alternate; } .lari .kaki.b { animation-direction: alternate-reverse; }
+.lari .badan-semua { animation: pantul .2s ease-in-out infinite; } .lari .ekor, .lari .isi-ekor, .lari .ujung { animation-duration: .4s; }
+.terkam .badan-semua { animation: terkam .45s ease-out; }
+.duduk .badan-semua { animation: napas 3s ease-in-out infinite; }
+.duduk .kaki, .tidur .kaki { transform: none; }
+.tidur .kaki { display: none; } .tidur .badan-semua { transform: translateY(12px); } .tidur .kepala { transform: translate(-4px, 22px) rotate(6deg); }
+.tidur .mata { display: none; } .tidur .merem, .tidur .zzz { display: block; } .tidur .ekor, .tidur .isi-ekor, .tidur .ujung { animation-duration: 5s; }
+.zzz { font: 800 18px system-ui, sans-serif; fill: #6aa7d8; stroke: #fff; stroke-width: 3; paint-order: stroke; animation: melayang 2.4s ease-in-out infinite; }
+@keyframes melayang { 50% { transform: translateY(-5px); opacity: .5; } }
+
+/* Mengetik */
+.ketik .meja { display: block; } .ketik .kaki:nth-of-type(n+3) { display: none; }
+.papan { fill: #e9edf2; stroke: #4a5563; stroke-width: 3; stroke-linejoin: round; } .tuts { fill: none; stroke: #8a97a6; stroke-width: 3; stroke-dasharray: 5 3; }
+.tangan { fill: var(--bulu); stroke: var(--tepi); stroke-width: 3.5; transform-box: view-box; transition: transform .05s; }
+.ketik.satu .tangan.satu, .ketik.dua .tangan.dua { transform: translateY(11px); }
+.ketik .kepala { transform: translateY(-1px); } .ketik.satu .kepala { transform: rotate(-2deg); } .ketik.dua .kepala { transform: rotate(2deg); }
+
+.topi { stroke: #5b2f10; stroke-width: 3; stroke-linejoin: round; } .topi .hias { fill: none; stroke-width: 3; stroke-linecap: round; }
+.t-pita .pita, .t-pesta .pesta, .t-caping .caping, .t-koki .koki, .t-mahkota .mahkota { display: block; }
+.pesta, .koki { transform: translateY(5px); }
+.pita { fill: #e5486d; } .pesta { fill: #3f8fe0; } .pesta .hias { stroke: #ffd84d; } .pesta circle { fill: #ffd84d; }
+.caping { fill: #e8c27a; } .caping .hias { stroke: #b98a3c; } .koki { fill: #fff; } .koki .hias { stroke: #c9cfd6; } .mahkota { fill: #ffd23f; } .mahkota circle { fill: #e5486d; stroke-width: 2; }

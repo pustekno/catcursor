@@ -1,0 +1,31 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Kucing Lucu</title><link rel="stylesheet" href="gaya.css"></head>
+<body class="setelan">
+<header class="kepala"><img src="gambar/oren.webp" alt=""><div><h1>Kucing Lucu</h1><p class="samar" id="status">Kucing kecil yang nemenin kerja.</p></div></header>
+<section class="kotak baris versi-baru" id="versi-baru" hidden><span><b id="judul-versi"></b><span class="samar kecil" id="catatan-versi" role="status"></span></span><button type="button" id="pasang">Perbarui</button></section>
+<div class="tab" role="tablist"><button role="tab" id="tab-baru" aria-controls="isi-baru" aria-selected="true">Baru</button><button role="tab" id="tab-ikut" aria-controls="isi-ikut" aria-selected="false" tabindex="-1">Kucing</button><button role="tab" id="tab-jaga" aria-controls="isi-jaga" aria-selected="false" tabindex="-1">Jaga layar</button></div>
+<form id="form">
+  <section class="kotak" id="isi-ikut" role="tabpanel" aria-labelledby="tab-ikut" hidden>
+    <label class="baris"><span>Kucing mengejar kursor<br><span class="samar kecil">Bersembunyi saat layar penuh</span></span><input type="checkbox" name="ikut"></label>
+    <label class="baris"><span>Ikut mengetik<br><span class="samar kecil" id="ketukan"></span></span><input type="checkbox" name="ketik"></label>
+    <label class="baris"><span>Warna</span><select name="warna"><option value="hitam">Hitam</option><option value="oren">Oren</option><option value="putih">Putih</option><option value="abu">Abu-abu</option></select></label>
+    <label class="baris"><span>Ukuran</span><select name="ukuran"><option value="96">Kecil</option><option value="128">Sedang</option><option value="176">Besar</option></select></label>
+    <label class="baris"><span>Topi<br><span class="samar kecil" id="ket-topi"></span></span><select name="topi"></select></label>
+  </section>
+  <section id="isi-jaga" role="tabpanel" aria-labelledby="tab-jaga" hidden>
+    <div class="kotak">
+    <label class="baris"><span>Tutup layar kalau kelamaan kerja</span><input type="checkbox" name="jaga"></label>
+    <label class="baris"><span>Kerja selama</span><select name="kerja"><option value="20">20 menit</option><option value="25">25 menit</option><option value="30">30 menit</option><option value="45">45 menit</option><option value="60">1 jam</option><option value="90">1,5 jam</option><option value="120">2 jam</option></select></label>
+    <label class="baris"><span>Lalu istirahat</span><select name="istirahat"><option value="1">1 menit</option><option value="3">3 menit</option><option value="5">5 menit</option><option value="10">10 menit</option><option value="15">15 menit</option></select></label>
+    <label class="baris"><span>Bacaan kucing saat istirahat<br><span class="samar kecil">Dracing dan artikel dari KucingLucu.net</span></span><input type="checkbox" name="bacaan"></label>
+    <label class="baris"><span>Tunggu kalau sedang layar penuh<br><span class="samar kecil">Presentasi dan permainan tidak diganggu</span></span><input type="checkbox" name="tunggu_layar_penuh"></label>
+    </div>
+    <div class="tombol"><button type="button" id="coba">Istirahat sekarang</button><button type="button" id="libur" class="kedua">Libur 1 jam</button></div>
+  </section>
+  <section id="isi-baru" role="tabpanel" aria-labelledby="tab-baru"></section>
+  <div class="umum" id="umum" hidden>
+    <label class="baris polos"><span>Buka sendiri saat komputer menyala</span><input type="checkbox" name="otomatis"></label>
+    <div class="baris polos"><span id="versi"></span><button type="button" class="kedua" id="cek-versi">Cek versi baru</button></div>
+  </div>
+</form>
+<p class="samar kecil" id="kabar" role="status">Jendela ini boleh ditutup. Oren tetap ada di pojok kanan bawah.</p>
+<script src="kartu.js"></script><script src="perbarui.js"></script><script src="setelan.js"></script></body></html>

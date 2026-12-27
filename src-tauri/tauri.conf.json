@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Kucing Lucu",
+  "version": "0.4.0",
+  "identifier": "net.kucinglucu.desktop",
+  "build": { "frontendDist": "../ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": { "csp": "default-src 'self'; img-src 'self' data: https://www.kucinglucu.net; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self' ipc: http://ipc.localhost" }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "createUpdaterArtifacts": true,
+    "publisher": "KucingLucu.net",
+    "homepage": "https://www.kucinglucu.net",
+    "shortDescription": "Kucing yang mengejar kursor dan mengingatkan istirahat",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"],
+    "windows": { "nsis": { "installMode": "currentUser", "languages": ["Indonesian"] }, "webviewInstallMode": { "type": "downloadBootstrapper" } }
+  },
+  "plugins": {
+    "updater": {
+      "endpoints": ["https://www.kucinglucu.net/aplikasi/versi.json"],
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDI3QkFCMkNFMzI0NkZGNEIKUldSTC8wWXl6cks2SnpMSTVIakFWWDJtZXdLWXZVVU1CYjlrNVpJTmZuS1FFQlozK3ZXZnpoRWcK",
+      "windows": { "installMode": "passive" }
+    }
+  }
+}
