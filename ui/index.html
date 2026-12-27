@@ -1,6 +1,7 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><title>Kucing Lucu</title><link rel="stylesheet" href="gaya.css"></head>
 <body class="setelan">
-<header class="kepala"><img src="gambar/oren.webp" alt=""><div><h1>Kucing Lucu</h1><p class="samar" id="status">Kucing kecil yang nemenin kerja.</p></div></header>
+<header class="kepala"><img src="gambar/oren.webp" alt=""><div><h1>Kucing Lucu</h1><p class="samar">Kucing kecil yang nemenin kerja.</p></div></header>
+<section class="kotak baris jadwal"><span><span class="samar kecil" id="jadwal-judul"></span><b id="jadwal-sisa"></b></span><span class="samar" id="jadwal-jam"></span><button type="button" id="jadwal-aksi" hidden></button></section>
 <section class="kotak baris versi-baru" id="versi-baru" hidden><span><b id="judul-versi"></b><span class="samar kecil" id="catatan-versi" role="status"></span></span><button type="button" id="pasang">Perbarui</button></section>
 <div class="tab" role="tablist"><button role="tab" id="tab-baru" aria-controls="isi-baru" aria-selected="true">Baru</button><button role="tab" id="tab-ikut" aria-controls="isi-ikut" aria-selected="false" tabindex="-1">Kucing</button><button role="tab" id="tab-jaga" aria-controls="isi-jaga" aria-selected="false" tabindex="-1">Jaga layar</button></div>
 <form id="form">
@@ -8,7 +9,7 @@
     <label class="baris"><span>Kucing mengejar kursor<br><span class="samar kecil">Bersembunyi saat layar penuh</span></span><input type="checkbox" name="ikut"></label>
     <label class="baris"><span>Ikut mengetik<br><span class="samar kecil" id="ketukan"></span></span><input type="checkbox" name="ketik"></label>
     <label class="baris"><span>Warna</span><select name="warna"><option value="hitam">Hitam</option><option value="oren">Oren</option><option value="putih">Putih</option><option value="abu">Abu-abu</option></select></label>
-    <label class="baris"><span>Ukuran</span><select name="ukuran"><option value="96">Kecil</option><option value="128">Sedang</option><option value="176">Besar</option></select></label>
+    <label class="baris"><span>Ukuran<br><span class="samar kecil" id="ket-ukuran"></span></span><input type="range" name="ukuran" min="48" max="200" step="4"></label>
     <label class="baris"><span>Topi<br><span class="samar kecil" id="ket-topi"></span></span><select name="topi"></select></label>
   </section>
   <section id="isi-jaga" role="tabpanel" aria-labelledby="tab-jaga" hidden>

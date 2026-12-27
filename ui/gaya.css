@@ -21,10 +21,12 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px s
 .baris + .baris { border-top: 1px solid var(--garis); }
 .baris span { min-width: 0; }
 select { font: inherit; font-weight: 700; color: inherit; background: var(--latar); border: 1px solid var(--garis); border-radius: 8px; padding: var(--j2) var(--j3); min-height: 44px; max-width: 144px; flex: none; }
+input[type=range] { width: 178px; height: 34px; margin: 0; accent-color: var(--aksi); cursor: pointer; flex: none; }
 input[type=checkbox] { width: 21px; height: 21px; accent-color: var(--aksi); flex: none; }
 [hidden] { display: none !important; }
 form { display: grid; gap: var(--j4); } form section { display: grid; } #isi-jaga, #isi-baru { gap: var(--j4); }
 .baris.polos { padding-block: 0; border-top: 0; } .umum { display: grid; gap: var(--j2); } .baris button { flex: none; }
+.jadwal b { display: block; font-size: 24px; line-height: 1.3; font-weight: 900; font-variant-numeric: tabular-nums; } .jadwal .samar { display: block; }
 .versi-baru { border-color: var(--aksi); }
 #catatan-versi { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .tab { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--j1); padding: var(--j1); background: var(--garis); border-radius: 13px; }

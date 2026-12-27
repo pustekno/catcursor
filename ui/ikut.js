@@ -20,10 +20,11 @@ async function muatHewan(nama) {
     function main(n) {
         if (n === kini) return;
         kini = n;
-        const { bingkai, fps, ulang, lebar, tinggi } = daftar[n], h = innerHeight, w = h * lebar / tinggi;
+        const { bingkai, fps, ulang, lebar, tinggi } = daftar[n];
         putar?.cancel();
-        r.style.cssText = `width:${w}px;height:${h}px;background-image:url("${lembar[n].src}");background-size:${w * bingkai}px ${h}px`;
-        putar = r.animate([{ backgroundPosition: '0 0' }, { backgroundPosition: `${-w * (bingkai - 1)}px 0` }], { duration: bingkai / fps * 1000, iterations: ulang ? Infinity : 1, easing: `steps(${bingkai}, jump-none)`, fill: 'forwards' });
+        // Mengikuti tinggi jendela, supaya ukurannya bisa berubah di tengah gerakan.
+        r.style.cssText = `width:${100 * lebar / tinggi}vh;height:100vh;background-image:url("${lembar[n].src}");background-size:${bingkai * 100}% 100%`;
+        putar = r.animate([{ backgroundPosition: '0 0' }, { backgroundPosition: '100% 0' }], { duration: bingkai / fps * 1000, iterations: ulang ? Infinity : 1, easing: `steps(${bingkai}, jump-none)`, fill: 'forwards' });
         menerkam = n === 'terkam';
         if (menerkam) putar.onfinish = () => { menerkam = false; pakai(); };
         if (LANJUT[n] in daftar) putar.onfinish = () => main(LANJUT[n]);

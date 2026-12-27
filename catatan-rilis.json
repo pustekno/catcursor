@@ -1,5 +1,16 @@
 [
   {
+    "versi": "0.5.0",
+    "tanggal": "2026-12-28",
+    "isi": [
+      "Ukuran kucing bisa digeser.",
+      "Geser Ukuran di tab Kucing, dari mungil sampai besar. Kucingnya langsung ikut berubah.",
+      "Hitung mundur ke istirahat berikutnya tampil paling atas di pengaturan.",
+      "Pengguna baru mendapat kucing yang lebih kecil. Ukuran yang sudah kamu pilih tidak berubah.",
+      "Lompatan kucing hitam lebih singkat, dan telinganya tidak terpotong lagi."
+    ]
+  },
+  {
     "versi": "0.4.0",
     "tanggal": "2026-12-27",
     "isi": [

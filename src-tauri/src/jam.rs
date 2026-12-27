@@ -17,16 +17,19 @@ pub struct Setelan {
     pub tunggu_layar_penuh: bool,
 }
 
+/// Tinggi kucing paling kecil dan paling besar. Sama dengan batas penggeser di index.html.
+pub const UKURAN: (u32, u32) = (48, 200);
+
 impl Default for Setelan {
     fn default() -> Self {
-        Self { ikut: true, ketik: true, topi: String::new(), warna: "hitam".into(), ukuran: 128, jaga: true, kerja: 45, istirahat: 5, bacaan: true, tunggu_layar_penuh: true }
+        Self { ikut: true, ketik: true, topi: String::new(), warna: "hitam".into(), ukuran: 96, jaga: true, kerja: 45, istirahat: 5, bacaan: true, tunggu_layar_penuh: true }
     }
 }
 
 impl Setelan {
     pub fn rapi(mut self) -> Self {
         self.kerja = self.kerja.clamp(5, 180);
-        self.ukuran = self.ukuran.clamp(80, 240);
+        self.ukuran = self.ukuran.clamp(UKURAN.0, UKURAN.1);
         if !["oren", "hitam", "putih", "abu"].contains(&self.warna.as_str()) {
             self.warna = "oren".into();
         }
@@ -173,6 +176,12 @@ mod tes {
         assert!(j.tunda(&s()));
         assert!(!j.tunda(&s()));
         assert_eq!(jalan(&mut j, 360, 0, false), vec![(300, Aksi::Ingatkan), (360, Aksi::Mulai)]);
+    }
+
+    #[test]
+    fn ukuran_dibatasi_dan_yang_lama_tetap() {
+        let u = |ukuran| Setelan { ukuran, ..Default::default() }.rapi().ukuran;
+        assert_eq!((u(0), u(48), u(128), u(176), u(999)), (48, 48, 128, 176, 200));
     }
 
     #[test]

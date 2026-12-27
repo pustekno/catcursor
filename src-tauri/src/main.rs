@@ -77,7 +77,7 @@ fn simpan(app: AppHandle, d: State<Data>, setelan: Setelan, otomatis: bool) -> R
     catat(&app, SETELAN, &s)?;
     let ganti = {
         let mut i = d.lock().unwrap();
-        let g = (s.ikut, &s.warna, s.ukuran, &s.topi) != (i.setelan.ikut, &i.setelan.warna, i.setelan.ukuran, &i.setelan.topi);
+        let g = (s.ikut, &s.warna, &s.topi) != (i.setelan.ikut, &i.setelan.warna, &i.setelan.topi);
         if !s.jaga {
             i.jam.ulang();
         }
@@ -93,6 +93,12 @@ fn simpan(app: AppHandle, d: State<Data>, setelan: Setelan, otomatis: bool) -> R
         if otomatis { a.enable() } else { a.disable() }.map_err(|e| e.to_string())?;
     }
     Ok(())
+}
+
+/// Dipanggil selama penggeser ditarik, supaya kucingnya langsung ikut. Yang menyimpan tetap `simpan`.
+#[tauri::command]
+fn ukur(d: State<Data>, ukuran: u32) {
+    d.lock().unwrap().setelan.ukuran = ukuran.clamp(jam::UKURAN.0, jam::UKURAN.1);
 }
 
 // Membuat jendela dari perintah biasa bisa macet di Windows, jadi perintah ini async.
@@ -234,17 +240,17 @@ fn setelan(app: &AppHandle) {
 /// Kucing kecil yang mengejar kursor. Jendelanya tembus klik, jadi tidak pernah menghalangi pekerjaan.
 fn kejar(app: AppHandle) {
     let (mut kucing, mut lama, mut klik_lama, mut sebelum) = (None::<ikut::Ikut>, None, false, Instant::now());
-    let (mut cek, mut boleh, mut ukuran, mut ikut, mut ketik) = (None::<Instant>, false, 128.0, true, true);
+    let (mut cek, mut boleh, mut ukuran, mut ikut, mut ketik) = (None::<Instant>, false, 0.0, true, true);
     let mut ketukan = sistem::Ketukan::default();
     loop {
         if cek.map_or(true, |c| c.elapsed().as_millis() > 900) {
             cek = Some(Instant::now());
             let nyala;
-            (nyala, ukuran, ikut, ketik) = {
+            (nyala, ikut, ketik) = {
                 let d = app.state::<Data>();
                 let i = d.lock().unwrap();
                 let s = &i.setelan;
-                ((s.ikut || s.ketik) && i.jam.istirahat.is_none(), s.ukuran as f64, s.ikut, s.ketik)
+                ((s.ikut || s.ketik) && i.jam.istirahat.is_none(), s.ikut, s.ketik)
             };
             boleh = nyala && !sistem::sibuk();
         }
@@ -256,8 +262,9 @@ fn kejar(app: AppHandle) {
             continue;
         }
         let Some((mut x, mut y, mut tekan)) = sistem::kursor() else { thread::sleep(Duration::from_millis(500)); continue };
+        let mau = app.state::<Data>().lock().unwrap().setelan.ukuran as f64;
         let Some(w) = jendela else {
-            lama = None;
+            (lama, ukuran) = (None, mau);
             if let Ok(w) = WebviewWindowBuilder::new(&app, "ikut", WebviewUrl::App("ikut.html".into())).title("Kucing Lucu").inner_size(ukuran * LEBAR, ukuran).decorations(false).transparent(true).shadow(false).always_on_top(true).skip_taskbar(true).resizable(false).focused(false).visible(false).build() {
                 let _ = w.set_ignore_cursor_events(true);
                 let _ = w.set_position(tauri::PhysicalPosition::new(x as i32, y as i32));
@@ -266,6 +273,10 @@ fn kejar(app: AppHandle) {
             thread::sleep(Duration::from_millis(300));
             continue;
         };
+        if mau != ukuran {
+            (lama, ukuran) = (None, mau);
+            let _ = w.set_size(tauri::LogicalSize::new(ukuran * LEBAR, ukuran));
+        }
         let k = w.scale_factor().unwrap_or(1.0);
         // Tidak mengejar kursor: duduk di pojok kanan bawah, menunggu ada yang mengetik.
         if !ikut {
@@ -374,7 +385,7 @@ fn main() {
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(Data::default())
-        .invoke_handler(tauri::generate_handler![keadaan, simpan, istirahat, selesai, tunda, libur, tulisan, buka, perbarui::cek_versi, perbarui::pasang_versi, perbarui::nanti])
+        .invoke_handler(tauri::generate_handler![keadaan, simpan, ukur, istirahat, selesai, tunda, libur, tulisan, buka, perbarui::cek_versi, perbarui::pasang_versi, perbarui::nanti])
         .setup(|app| {
             let h = app.handle().clone();
             let baru = berkas(&h, SETELAN).map_or(true, |b| !b.exists());
